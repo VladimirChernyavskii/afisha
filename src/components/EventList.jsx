@@ -2,7 +2,7 @@
 import EventCard from './EventCard';
 import './EventList.css';
 
-function EventList({ events }) {
+function EventList({ events, onToggleFavorite }) {
   if (events.length === 0) {
     return <p>Нет мероприятий</p>;
   }
@@ -17,6 +17,8 @@ function EventList({ events }) {
           location={event.location}
           category={event.category}
           description={event.description}
+          isFavorite={event.isFavorite}
+          onToggleFavorite={() => onToggleFavorite(event.id)}
         />
       ))}
     </div>
