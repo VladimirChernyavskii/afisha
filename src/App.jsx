@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import initialEvents from './data/events';
 import EventList from './components/EventList';
+import EventForm from './components/EventForm';
+import Organizers from './components/Organizers';
 import './App.css';
 
 function App() {
@@ -31,6 +33,16 @@ function App() {
     return event.category === activeFilter;
   });
 
+  function addEvent(eventData) {
+  const newEvent = {
+    ...eventData,
+    id: Math.max(...events.map(event => event.id)) + 1,
+    isFavorite: false,
+  };
+
+  setEvents((prevEvents) => [...prevEvents, newEvent]);
+}
+
   return (
     <div className="app">
       <h1>Afisha — ближайшие мероприятия</h1>
@@ -38,6 +50,8 @@ function App() {
         Всего мероприятий: {events.length}
       </p>
       
+      <EventForm onAddEvent={addEvent} />
+
       <div className="filters">
         <button
           className={activeFilter === 'Все' ? 'active' : ''}
@@ -74,6 +88,8 @@ function App() {
           onToggleFavorite={toggleFavorite}
         />
       )}
+
+      <Organizers />
     </div>
   );
 }

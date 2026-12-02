@@ -1,0 +1,64 @@
+.organizers {
+  margin-top: 48px;
+}
+
+.organizers h2 {
+  margin-bottom: 20px;
+  color: #20202a;
+  font-size: 24px;
+}
+
+.organizers-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.organizer-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #eeeeF4;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(30, 30, 50, 0.04);
+}
+
+.organizer-card h3 {
+  margin: 0 0 8px;
+  color: #333344;
+  font-size: 16px;
+}
+
+.organizer-card p {
+  margin: 0;
+  color: #777787;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .organizers-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .organizers-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.organizers button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6b4eff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.organizers button:hover {
+  background-color: #5738e8;
+}
