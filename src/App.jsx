@@ -1,96 +1,27 @@
-import { useState } from 'react';
-import initialEvents from './data/events';
-import EventList from './components/EventList';
-import EventForm from './components/EventForm';
-import Organizers from './components/Organizers';
+import { Routes, Route, NavLink } from 'react-router-dom';
+
+
+import Home from './pages/Home';
+import EventDetails from './pages/EventDetails';
+import Favorites from './pages/Favorites';
+import FavoritesProvider from './context/FavoritesProvider.jsx';
+
 import './App.css';
 
 function App() {
-  const [events, setEvents] = useState(initialEvents);
-  const [activeFilter, setActiveFilter] = useState('Все');
-
-  function toggleFavorite(id) {
-    setEvents((prevEvents) =>
-      prevEvents.map((event) =>
-        event.id === id
-          ? { ...event, isFavorite: !event.isFavorite }
-          : event
-      )
-    );
-  }
-
-  const categories = [...new Set(events.map((event) => event.category))];
-
-  const filteredEvents = events.filter((event) => {
-    if (activeFilter === 'Все') {
-      return true;
-    }
-
-    if (activeFilter === 'Избранное') {
-      return event.isFavorite;
-    }
-
-    return event.category === activeFilter;
-  });
-
-  function addEvent(eventData) {
-  const newEvent = {
-    ...eventData,
-    id: Math.max(...events.map(event => event.id)) + 1,
-    isFavorite: false,
-  };
-
-  setEvents((prevEvents) => [...prevEvents, newEvent]);
-}
-
   return (
-    <div className="app">
-      <h1>Afisha — ближайшие мероприятия</h1>
-      <p className="events-count">
-        Всего мероприятий: {events.length}
-      </p>
-      
-      <EventForm onAddEvent={addEvent} />
+    <FavoritesProvider>
+      <nav className="main-nav">
+        <NavLink to="/">Главная</NavLink>
+        <NavLink to="/favorites">Избранное</NavLink>
+      </nav>
 
-      <div className="filters">
-        <button
-          className={activeFilter === 'Все' ? 'active' : ''}
-          onClick={() => setActiveFilter('Все')}
-        >
-          Все
-        </button>
-
-        <button
-          className={activeFilter === 'Избранное' ? 'active' : ''}
-          onClick={() => setActiveFilter('Избранное')}
-        >
-          Избранное
-        </button>
-
-        {categories.map((category) => (
-          <button
-            key={category}
-            className={activeFilter === category ? 'active' : ''}
-            onClick={() => setActiveFilter(category)}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-      <p className="events-count">
-        Показано: {filteredEvents.length} из {events.length}
-      </p>
-      {filteredEvents.length === 0 && events.length > 0 ? (
-        <p className="empty-message">Нет мероприятий по этому фильтру</p>
-      ) : (
-        <EventList
-          events={filteredEvents}
-          onToggleFavorite={toggleFavorite}
-        />
-      )}
-
-      <Organizers />
-    </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/events/:id" element={<EventDetails />} />
+        <Route path="/favorites" element={<Favorites />} />
+      </Routes>
+    </FavoritesProvider>
   );
 }
 

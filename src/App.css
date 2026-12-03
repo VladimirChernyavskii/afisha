@@ -90,3 +90,30 @@ body {
   border: 1px dashed #dcdce5;
   border-radius: 12px;
 }
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+  padding: 18px 32px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeF4;
+}
+
+.main-nav a {
+  color: #555566;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: #6b4eff;
+}
+
+.main-nav a.active {
+  color: #6b4eff;
+  background-color: #f0edff;
+  padding: 8px 14px;
+  border-radius: 8px;
+}

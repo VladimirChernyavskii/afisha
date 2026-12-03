@@ -71,3 +71,21 @@
   font-size: 22px;
   margin-left: 4px;
 }
+
+.event-card h2 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.event-card h2 a:hover {
+  color: #6b4eff;
+}
+
+.event-card {
+  cursor: pointer;
+}
+
+.event-card button {
+  cursor: pointer;
+}
